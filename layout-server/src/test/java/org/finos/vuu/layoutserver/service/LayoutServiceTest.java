@@ -92,14 +92,27 @@ class LayoutServiceTest {
     }
 
     @Test
-    void deleteLayout_anyUUID_callsRepositoryDeleteById() {
+    void deleteLayout_layoutExists_callsRepositoryDeleteById() {
+        when(layoutRepository.existsById(LAYOUT_ID)).thenReturn(true);
+
         layoutService.deleteLayout(LAYOUT_ID);
 
         verify(layoutRepository, times(1)).deleteById(LAYOUT_ID);
     }
 
     @Test
-    void deleteLayout_noLayoutExists_throwsNoSuchElementException() {
+    void deleteLayout_noLayoutExists_throwsNoSuchElementExceptionAndDoesNotDelete() {
+        when(layoutRepository.existsById(LAYOUT_ID)).thenReturn(false);
+
+        assertThrows(NoSuchElementException.class,
+                () -> layoutService.deleteLayout(LAYOUT_ID));
+
+        verify(layoutRepository, never()).deleteById(LAYOUT_ID);
+    }
+
+    @Test
+    void deleteLayout_repositoryThrows_throwsNoSuchElementException() {
+        when(layoutRepository.existsById(LAYOUT_ID)).thenReturn(true);
         doThrow(new EmptyResultDataAccessException(1))
                 .when(layoutRepository).deleteById(LAYOUT_ID);
 

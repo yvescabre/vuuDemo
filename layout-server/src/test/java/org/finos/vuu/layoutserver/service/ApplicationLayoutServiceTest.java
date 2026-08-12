@@ -18,6 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -77,6 +78,8 @@ class ApplicationLayoutServiceTest {
     public void deleteApplicationLayout_entryExists_callsRepoDelete() {
         String user = "user";
 
+        when(mockRepo.existsById(user)).thenReturn(true);
+
         service.deleteApplicationLayout(user);
 
         verify(mockRepo, times(1)).deleteById(user);
@@ -86,6 +89,7 @@ class ApplicationLayoutServiceTest {
     public void deleteApplicationLayout_deleteFails_throwsException() {
         String user = "user";
 
+        when(mockRepo.existsById(user)).thenReturn(true);
         doThrow(EmptyResultDataAccessException.class).when(mockRepo).deleteById(user);
 
         NoSuchElementException exception = assertThrows(NoSuchElementException.class, () ->
@@ -93,5 +97,19 @@ class ApplicationLayoutServiceTest {
         );
 
         assertThat(exception.getMessage()).isEqualTo("No layout found for user: " + user);
+    }
+
+    @Test
+    public void deleteApplicationLayout_entryDoesNotExist_throwsExceptionAndDoesNotDelete() {
+        String user = "user";
+
+        when(mockRepo.existsById(user)).thenReturn(false);
+
+        NoSuchElementException exception = assertThrows(NoSuchElementException.class, () ->
+                service.deleteApplicationLayout(user)
+        );
+
+        assertThat(exception.getMessage()).isEqualTo("No layout found for user: " + user);
+        verify(mockRepo, never()).deleteById(user);
     }
 }

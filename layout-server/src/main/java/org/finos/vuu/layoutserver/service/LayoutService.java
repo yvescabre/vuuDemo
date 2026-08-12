@@ -46,6 +46,9 @@ public class LayoutService {
     }
 
     public void deleteLayout(UUID id) {
+        if (!layoutRepository.existsById(id)) {
+            throw new NoSuchElementException("Layout with ID '" + id + "' not found");
+        }
         try {
             layoutRepository.deleteById(id);
         } catch (Exception e) {

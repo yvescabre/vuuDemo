@@ -32,6 +32,9 @@ public class ApplicationLayoutService {
     }
 
     public void deleteApplicationLayout(String username) {
+        if (!repository.existsById(username)) {
+            throw new NoSuchElementException("No layout found for user: " + username);
+        }
         try {
             repository.deleteById(username);
         } catch (EmptyResultDataAccessException e) {

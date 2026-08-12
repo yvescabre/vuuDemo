@@ -42,6 +42,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ActiveProfiles("test")
 public class LayoutIntegrationTest {
 
+    private static final String INVALID_UUID_ERROR_MESSAGE =
+            "Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type "
+                    + "'java.util.UUID'; Invalid UUID string: invalidUUID";
     private static final String DEFAULT_LAYOUT_DEFINITION_STRING = "{\"id\":\"main-tabs\"}";
     private static final String UPDATED_LAYOUT_DEFINITION_STRING = "{\"id\":\"updated-main-tabs\"}";
     private static final String DEFAULT_LAYOUT_NAME = "Default layout name";
@@ -101,10 +104,7 @@ public class LayoutIntegrationTest {
         mockMvc.perform(get("/layouts/{id}", layoutID))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.messages", iterableWithSize(1)))
-                .andExpect(jsonPath("$.messages",
-                        contains("Failed to convert value of type 'java.lang.String' to required type 'java.util"
-                                + ".UUID'; nested exception is java.lang.IllegalArgumentException: Invalid "
-                                + "UUID string: invalidUUID")));
+                .andExpect(jsonPath("$.messages", contains(INVALID_UUID_ERROR_MESSAGE)));
     }
 
     @Test
@@ -315,12 +315,7 @@ public class LayoutIntegrationTest {
                 .andExpect(jsonPath("$.messages", iterableWithSize(1)))
                 .andExpect(jsonPath("$.messages", contains(
                         "JSON parse error: Unrecognized token 'invalidLayout': was expecting (JSON "
-                                + "String, Number, Array, Object or token 'null', 'true' or 'false'); nested "
-                                + "exception is com.fasterxml.jackson.core.JsonParseException: Unrecognized "
-                                + "token 'invalidLayout': was expecting (JSON String, Number, Array, Object "
-                                + "or token 'null', 'true' or 'false')\n"
-                                + " at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream);"
-                                + " line: 1, column: 14]")));
+                                + "String, Number, Array, Object or token 'null', 'true' or 'false')")));
     }
 
     @Test
@@ -413,13 +408,7 @@ public class LayoutIntegrationTest {
                         "JSON parse error: Cannot construct instance of `org.finos.vuu.layoutserver.dto"
                                 + ".request.LayoutRequestDto` (although at least one Creator exists): no "
                                 + "String-argument constructor/factory method to deserialize from String "
-                                + "value ('invalidRequest'); nested exception is com.fasterxml.jackson"
-                                + ".databind.exc.MismatchedInputException: Cannot construct instance of `org"
-                                + ".finos.vuu.layoutserver.dto.request.LayoutRequestDto` (although at least "
-                                + "one Creator exists): no String-argument constructor/factory method to "
-                                + "deserialize from String value ('invalidRequest')\n"
-                                + " at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream);"
-                                + " line: 1, column: 1]")));
+                                + "value ('invalidRequest')")));
 
         assertThat(layoutRepository.findById(layout.getId()).orElseThrow()).isEqualTo(
                 layout);
@@ -512,10 +501,7 @@ public class LayoutIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.messages", iterableWithSize(1)))
-                .andExpect(jsonPath("$.messages", contains(
-                        "Failed to convert value of type 'java.lang.String' to required type 'java.util"
-                                + ".UUID'; nested exception is java.lang.IllegalArgumentException: Invalid "
-                                + "UUID string: invalidUUID")));
+                .andExpect(jsonPath("$.messages", contains(INVALID_UUID_ERROR_MESSAGE)));
     }
 
     @Test
@@ -542,10 +528,7 @@ public class LayoutIntegrationTest {
         mockMvc.perform(delete("/layouts/{id}", layoutID))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.messages", iterableWithSize(1)))
-                .andExpect(jsonPath("$.messages", contains(
-                        "Failed to convert value of type 'java.lang.String' to required type 'java.util"
-                                + ".UUID'; nested exception is java.lang.IllegalArgumentException: Invalid "
-                                + "UUID string: invalidUUID")));
+                .andExpect(jsonPath("$.messages", contains(INVALID_UUID_ERROR_MESSAGE)));
     }
 
     private Layout createDefaultLayoutInDatabase() {
