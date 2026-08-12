@@ -6,6 +6,7 @@ import org.apache.ignite.cache.query._
 import org.apache.ignite.cluster.ClusterState
 import org.apache.ignite.{IgniteCache, Ignition}
 import org.finos.vuu.core.module.simul.model.{ChildOrder, OrderStore, ParentOrder}
+import org.finos.vuu.example.ignite.schema.ChildOrderSchema
 import org.finos.vuu.example.ignite.schema.ChildOrderSchema.toChildOrder
 import org.finos.vuu.feature.ignite.IgniteSqlQuery
 import org.finos.vuu.feature.ignite.IgniteSqlQuery.QuerySeparator
@@ -35,6 +36,20 @@ object IgniteOrderStore {
 
     new IgniteOrderStore(parentOrderCache, childOrderCache)
   }
+
+  private val childOrderColumnsByLowerCaseName: Map[String, String] =
+    ChildOrderSchema.schema.fields.map(f => f.name.toLowerCase -> f.name).toMap
+
+  /**
+   * Resolves a caller supplied column name against the ChildOrder schema.
+   *
+   * Column names cannot be passed as query arguments, so they are interpolated into the query text.
+   * Only names present in the schema are allowed, which keeps caller supplied values out of the SQL.
+   */
+  private[ignite] def toChildOrderColumn(columnName: String): String =
+    childOrderColumnsByLowerCaseName.getOrElse(
+      Option(columnName).getOrElse("").toLowerCase,
+      throw new IllegalArgumentException(s"Unknown ChildOrder column: $columnName"))
 }
 
 class IgniteOrderStore(private val parentOrderCache: IgniteCache[Int, ParentOrder],
@@ -63,7 +78,8 @@ class IgniteOrderStore(private val parentOrderCache: IgniteCache[Int, ParentOrde
   }
 
   def getDistinct(columnName: String, rowCount: Int): Iterable[String] = {
-    val query = new SqlFieldsQuery(s"select distinct $columnName from ChildOrder limit ?")
+    val column = IgniteOrderStore.toChildOrderColumn(columnName)
+    val query = new SqlFieldsQuery(s"select distinct $column from ChildOrder limit ?")
     query.setArgs(rowCount)
 
     val results = childOrderCache.query(query)
@@ -76,8 +92,9 @@ class IgniteOrderStore(private val parentOrderCache: IgniteCache[Int, ParentOrde
   }
 
   def getDistinct(columnName: String, startsWith: String, rowCount: Int): Iterable[String] = {
-    val query = new SqlFieldsQuery(s"select distinct $columnName from ChildOrder where $columnName LIKE \'$startsWith%\' limit ?")
-    query.setArgs(rowCount)
+    val column = IgniteOrderStore.toChildOrderColumn(columnName)
+    val query = new SqlFieldsQuery(s"select distinct $column from ChildOrder where $column LIKE ? limit ?")
+    query.setArgs(startsWith + "%", rowCount)
     logger.debug(query.getSql)
     val results = childOrderCache.query(query)
 

@@ -197,14 +197,21 @@ class IgniteOrderStoreTest extends AnyFunSuiteLike with BeforeAndAfterAll with B
     distinctRics.toArray shouldBe Array("A", "B")
   }
 
-  //todo handle exception and report to ui
-  ignore("Ignite Store Get Distinct Rics Returns Empty When Column Does Not Exist") {
-    var parentOrder: ParentOrder = GivenParentOrder(1)
-    parentOrder = GivenParentHasChildOrder(parentOrder, 1, "A")
+  test("Ignite Store Get Distinct Rejects Column Not In Schema") {
+    val parentOrder: ParentOrder = GivenParentOrder(1)
+    GivenParentHasChildOrder(parentOrder, 1, "A")
 
-    val distinctRics = orderStore.getDistinct("NoSuchColumn", 10)
+    assertThrows[IllegalArgumentException](orderStore.getDistinct("NoSuchColumn", 10))
+    assertThrows[IllegalArgumentException](orderStore.getDistinct("ric from ChildOrder union select strategy", 10))
+    assertThrows[IllegalArgumentException](orderStore.getDistinct("NoSuchColumn", "AB", 10))
+  }
 
-    assert(distinctRics != null)
+  test("Ignite Store Get Distinct Starting With Treats Quote In Prefix As Data") {
+    val parentOrder: ParentOrder = GivenParentOrder(1)
+    GivenParentHasChildOrder(parentOrder, 1, "ABC")
+
+    val distinctRics = orderStore.getDistinct("ric", "A' or 1=1 --", 10)
+
     assert(distinctRics.isEmpty)
   }
 
