@@ -1,8 +1,8 @@
 package org.finos.vuu.layoutserver.dto.request;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data

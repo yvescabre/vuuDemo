@@ -3,7 +3,7 @@ package org.finos.vuu.layoutserver.dto.response;
 import lombok.Data;
 import org.springframework.http.HttpStatus;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.time.LocalDate;
 import java.util.List;
 
