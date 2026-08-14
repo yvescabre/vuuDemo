@@ -33,7 +33,7 @@ public class ApplicationLayoutIntegrationTest {
     private static final ObjectMapper objectMapper = new ObjectMapper();
     private static final String BASE_URL = "/application-layouts";
     private static final String MISSING_USERNAME_ERROR_MESSAGE =
-            "Required request header 'username' for method parameter type String is not present";
+            "Required header 'username' is not present.";
 
     @Autowired
     private MockMvc mockMvc;

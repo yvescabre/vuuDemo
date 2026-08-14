@@ -102,9 +102,8 @@ public class LayoutIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.messages", iterableWithSize(1)))
                 .andExpect(jsonPath("$.messages",
-                        contains("Failed to convert value of type 'java.lang.String' to required type 'java.util"
-                                + ".UUID'; nested exception is java.lang.IllegalArgumentException: Invalid "
-                                + "UUID string: invalidUUID")));
+                        contains("Method parameter 'id': Failed to convert value of type 'java.lang.String' to "
+                                + "required type 'java.util.UUID'; Invalid UUID string: invalidUUID")));
     }
 
     @Test
@@ -315,12 +314,7 @@ public class LayoutIntegrationTest {
                 .andExpect(jsonPath("$.messages", iterableWithSize(1)))
                 .andExpect(jsonPath("$.messages", contains(
                         "JSON parse error: Unrecognized token 'invalidLayout': was expecting (JSON "
-                                + "String, Number, Array, Object or token 'null', 'true' or 'false'); nested "
-                                + "exception is com.fasterxml.jackson.core.JsonParseException: Unrecognized "
-                                + "token 'invalidLayout': was expecting (JSON String, Number, Array, Object "
-                                + "or token 'null', 'true' or 'false')\n"
-                                + " at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream);"
-                                + " line: 1, column: 14]")));
+                                + "String, Number, Array, Object or token 'null', 'true' or 'false')")));
     }
 
     @Test
@@ -413,13 +407,7 @@ public class LayoutIntegrationTest {
                         "JSON parse error: Cannot construct instance of `org.finos.vuu.layoutserver.dto"
                                 + ".request.LayoutRequestDto` (although at least one Creator exists): no "
                                 + "String-argument constructor/factory method to deserialize from String "
-                                + "value ('invalidRequest'); nested exception is com.fasterxml.jackson"
-                                + ".databind.exc.MismatchedInputException: Cannot construct instance of `org"
-                                + ".finos.vuu.layoutserver.dto.request.LayoutRequestDto` (although at least "
-                                + "one Creator exists): no String-argument constructor/factory method to "
-                                + "deserialize from String value ('invalidRequest')\n"
-                                + " at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream);"
-                                + " line: 1, column: 1]")));
+                                + "value ('invalidRequest')")));
 
         assertThat(layoutRepository.findById(layout.getId()).orElseThrow()).isEqualTo(
                 layout);
@@ -513,9 +501,8 @@ public class LayoutIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.messages", iterableWithSize(1)))
                 .andExpect(jsonPath("$.messages", contains(
-                        "Failed to convert value of type 'java.lang.String' to required type 'java.util"
-                                + ".UUID'; nested exception is java.lang.IllegalArgumentException: Invalid "
-                                + "UUID string: invalidUUID")));
+                        "Method parameter 'id': Failed to convert value of type 'java.lang.String' to "
+                                + "required type 'java.util.UUID'; Invalid UUID string: invalidUUID")));
     }
 
     @Test
@@ -543,9 +530,8 @@ public class LayoutIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.messages", iterableWithSize(1)))
                 .andExpect(jsonPath("$.messages", contains(
-                        "Failed to convert value of type 'java.lang.String' to required type 'java.util"
-                                + ".UUID'; nested exception is java.lang.IllegalArgumentException: Invalid "
-                                + "UUID string: invalidUUID")));
+                        "Method parameter 'id': Failed to convert value of type 'java.lang.String' to "
+                                + "required type 'java.util.UUID'; Invalid UUID string: invalidUUID")));
     }
 
     private Layout createDefaultLayoutInDatabase() {

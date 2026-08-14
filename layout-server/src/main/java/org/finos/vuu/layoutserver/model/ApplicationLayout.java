@@ -6,10 +6,10 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.finos.vuu.layoutserver.utils.ObjectNodeConverter;
 
-import javax.persistence.Column;
-import javax.persistence.Convert;
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 
 @Data
 @Entity

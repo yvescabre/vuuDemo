@@ -1,8 +1,8 @@
 package org.finos.vuu.layoutserver.model;
 
-import javax.persistence.Embeddable;
-import javax.persistence.Lob;
-import javax.validation.constraints.NotBlank;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.Lob;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
