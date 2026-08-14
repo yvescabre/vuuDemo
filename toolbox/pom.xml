@@ -12,6 +12,13 @@
     <inceptionYear>2015</inceptionYear>
     <packaging>jar</packaging>
 
+    <properties>
+        <!-- Module-level override: toolbox targets Java 17 while the rest of the reactor stays on the
+             parent default (11). Migration is done module by module (UBS_CM-10432). -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>org.scala-lang</groupId>
